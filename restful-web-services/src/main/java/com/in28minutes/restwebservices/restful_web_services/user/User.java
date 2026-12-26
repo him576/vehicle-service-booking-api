@@ -1,18 +1,31 @@
 package com.in28minutes.restwebservices.restful_web_services.user;
 
 import java.time.LocalDate;
+import java.util.List;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 
+@Entity(name = "user_details")
+
 public class User {
+
+	@Id
+	@GeneratedValue
 	private Integer id;
-	@Size(min=2)
+	@Size(min = 2)
 	private String name;
-	
+
 	@Past
 	private LocalDate birthDate;
-	
+
+	protected User() {
+	}
+
 	public User(Integer id, String name, LocalDate birthDate) {
 		super();
 		this.id = id;
@@ -44,12 +57,20 @@ public class User {
 		this.birthDate = birthDate;
 	}
 
+	@OneToMany(mappedBy = "user")
+	private List<Post> posts;
+
 	@Override
 	public String toString() {
 		return "User [id=" + id + ", name=" + name + ", birthDate=" + birthDate + "]";
 	}
-	
+
+	public List<Post> getPosts() {
+		return posts;
+	}
+
+	public void setPosts(List<Post> posts) {
+		this.posts = posts;
+	}
+
 }
-
-
-
